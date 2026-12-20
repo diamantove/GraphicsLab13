@@ -26,18 +26,18 @@ sealed partial class SolarSystemWindow
 
     private void InitShaders()
     {
-        _vertexShader = Compile(ShaderType.VertexShader, VertexSource);
-        _fragmentShader = Compile(ShaderType.FragmentShader, FragmentSource);
-        _program = GL.CreateProgram();
-        GL.AttachShader(_program, _vertexShader);
-        GL.AttachShader(_program, _fragmentShader);
-        GL.LinkProgram(_program);
-        GL.GetProgram(_program, GetProgramParameterName.LinkStatus, out int linked);
-        if (linked == 0) throw new Exception(GL.GetProgramInfoLog(_program));
-        _model = GL.GetUniformLocation(_program, "model");
-        _view = GL.GetUniformLocation(_program, "view");
-        _projection = GL.GetUniformLocation(_program, "projection");
-        _textureUnit = GL.GetUniformLocation(_program, "planetTexture");
+        vertexShader = Compile(ShaderType.VertexShader, VertexSource);
+        fragmentShader = Compile(ShaderType.FragmentShader, FragmentSource);
+        program = GL.CreateProgram();
+        GL.AttachShader(program, vertexShader);
+        GL.AttachShader(program, fragmentShader);
+        GL.LinkProgram(program);
+        GL.GetProgram(program, GetProgramParameterName.LinkStatus, out int linked);
+        if (linked == 0) throw new Exception(GL.GetProgramInfoLog(program));
+        model = GL.GetUniformLocation(program, "model");
+        _view = GL.GetUniformLocation(program, "view");
+        projection = GL.GetUniformLocation(program, "projection");
+        textureUnit = GL.GetUniformLocation(program, "planetTexture");
     }
 
     private static int Compile(ShaderType type, string source)

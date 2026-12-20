@@ -5,7 +5,7 @@ sealed partial class SolarSystemWindow
     private void InitModel()
     {
         float[] vertices = ObjLoader.Load(Path.Combine(AppContext.BaseDirectory, "Assets", "gear.obj"));
-        _vertexCount = vertices.Length / 5;
+        vertexCount = vertices.Length / 5;
         for (int i = 0; i < _objectVbos.Length; i++)
         {
             _objectVbos[i] = GL.GenBuffer();
