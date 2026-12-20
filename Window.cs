@@ -7,7 +7,7 @@ using OpenTK.Windowing.GraphicsLibraryFramework;
 sealed partial class SolarSystemWindow : GameWindow
 {
     private int program, vertexShader, fragmentShader, texture;
-    private readonly int[] _objectVbos = new int[6];
+    private readonly int[] objectVbos = new int[6];
     private int projection, model, _view, textureUnit;
     private int vertexCount;
     private float time;
@@ -66,7 +66,7 @@ sealed partial class SolarSystemWindow : GameWindow
     protected override void OnUnload()
     {
         GL.DeleteTexture(texture);
-        foreach (int vbo in _objectVbos)
+        foreach (int vbo in objectVbos)
             if (vbo != 0) GL.DeleteBuffer(vbo);
         GL.DeleteProgram(program);
         GL.DeleteShader(vertexShader);
